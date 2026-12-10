@@ -6,12 +6,12 @@ import { PartnerApplicationForm } from "@/components/partner-application-form";
 export const metadata: Metadata = {
   title: "Strategic Partners | Supra Integration",
   description:
-    "Introduce business owners to Supra Integration and earn a 20% partner share when a referred business becomes a client.",
+    "Introduce business owners to Supra Integration and earn a 12% partner share when a referred business becomes a client.",
   alternates: { canonical: "https://supraintegration.ai/partners" },
   openGraph: {
     title: "Strategic Partners | Supra Integration",
     description:
-      "Make the introduction. Supra takes the audit call, builds the system, and pays partners a 20% share when a referral signs.",
+      "Make the introduction. Supra takes the audit call, builds the system, and pays partners a 12% share when a referral signs.",
     url: "https://supraintegration.ai/partners",
     siteName: "Supra Integration",
     type: "website",
@@ -20,16 +20,39 @@ export const metadata: Metadata = {
 
 const steps = [
   {
-    title: "You apply",
-    copy: "Tell us what you do, who you work with, and the kind of business owners you know.",
+    title: "Make the connection",
+    copy: "Start a group conversation or warm email with the business owner and Supra. That is all you need to do.",
   },
   {
-    title: "You make the introduction",
-    copy: "Connect us with an owner who needs better lead response, follow-up, reporting, or operating systems.",
+    title: "We run the audit",
+    copy: "We meet with the owner, map the current operation, and gather the information needed to define the right project.",
   },
   {
-    title: "We do the work",
-    copy: "We take the audit call, write the scope, and build the system. You do not have to sell or implement anything.",
+    title: "We review the scope",
+    copy: "We walk through what will be connected, replaced, or automated, why it matters, and how the system can grow in stages.",
+  },
+  {
+    title: "We deliver and pay",
+    copy: "Supra handles the agreement, implementation, and client support. When the setup fee is collected, your partner share is paid.",
+  },
+];
+
+const trustPoints = [
+  {
+    title: "We scope before we sell",
+    copy: "The owner sees a clear recommendation and project scope before any build begins. No vague handoff and no mystery package.",
+  },
+  {
+    title: "We protect the relationship",
+    copy: "You are kept informed while Supra owns the audit, proposal, implementation, and ongoing client communication.",
+  },
+  {
+    title: "We build around the business",
+    copy: "Every system is mapped to the company's real lead flow, team responsibilities, software, and operating constraints.",
+  },
+  {
+    title: "We keep humans in control",
+    copy: "Automation handles repeatable work. Clear approvals, escalations, and human handoffs stay in place where judgment matters.",
   },
 ];
 
@@ -45,9 +68,9 @@ const questions = [
       "No. You make a warm introduction. We handle the audit, recommendation, scope, and implementation conversation.",
   },
   {
-    question: "How does the 20% partner share work?",
+    question: "How does the 12% partner share work?",
     answer:
-      "When a business you refer signs with Supra, your partner share is 20% of that client's setup fee. We agree on the working details before your first introduction.",
+      "When a business you refer signs with Supra, your partner share is 12% of that client's setup fee. We agree on the working details before your first introduction.",
   },
   {
     question: "What kind of business should I introduce?",
@@ -66,7 +89,7 @@ export default function PartnersPage() {
             <p className="space-eyebrow"><span /> Supra partner network</p>
             <h1 id="partners-title">Strategic <span>partners</span></h1>
             <p className="partner-simple-lead">
-              Know business owners who need better systems? Make the introduction. We take the audit call, do the work, and pay you a 20% partner share when a referred business becomes a client.
+              Know business owners who need better systems? Make the introduction. We take the audit call, do the work, and pay you a 12% partner share when a referred business becomes a client.
             </p>
             <a className="space-primary" href="#apply">Apply to partner <span aria-hidden>→</span></a>
           </div>
@@ -97,14 +120,32 @@ export default function PartnersPage() {
             <div className="partner-share">
               <div>
                 <span>Partner share</span>
-                <strong>20%</strong>
+                <strong>12%</strong>
               </div>
               <div>
                 <h3>Earn when your introduction becomes a client</h3>
                 <p>
-                  When someone you introduce signs with Supra, your partner share is 20% of the setup fee. You make the introduction. We handle the sales process and the work.
+                  When someone you introduce signs with Supra, your partner share is 12% of the setup fee. You make the introduction. We handle the sales process and the work.
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="partner-simple-section partner-trust" aria-labelledby="partner-trust-title">
+          <div className="partners-shell">
+            <p className="space-eyebrow"><span /> Your reputation stays protected</p>
+            <h2 id="partner-trust-title">Why trust Supra with your relationships?</h2>
+            <p className="partner-trust-lead">
+              A referral puts your name behind us. Our process is designed to give the owner clarity, keep you informed, and make Supra responsible for the work after the introduction.
+            </p>
+            <div className="partner-trust-grid">
+              {trustPoints.map((point) => (
+                <article key={point.title}>
+                  <h3>{point.title}</h3>
+                  <p>{point.copy}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>

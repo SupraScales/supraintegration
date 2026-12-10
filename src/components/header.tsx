@@ -7,7 +7,6 @@ const links = [
   { href: "/#command", label: "Command center" },
   { href: "/#agents", label: "Modules" },
   { href: "/#system", label: "Process" },
-  { href: "/partners", label: "Strategic partners" },
 ];
 
 export function Header() {
@@ -60,6 +59,9 @@ export function Header() {
         </div>
 
         <div className="space-nav-actions">
+          <Link className="space-nav-partners" href="/partners">
+            Strategic partners
+          </Link>
           <Link className="space-nav-login" href="/login">
             <span aria-hidden />
             Client login
@@ -82,6 +84,7 @@ export function Header() {
           {links.map((link) => (
             <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link>
           ))}
+          <Link className="space-mobile-partners" href="/partners" onClick={() => setOpen(false)}>Strategic partners</Link>
           <Link href="/login" onClick={() => setOpen(false)}>Client login</Link>
           <Link href="/#contact" onClick={() => setOpen(false)}>Start systems audit</Link>
         </div>
