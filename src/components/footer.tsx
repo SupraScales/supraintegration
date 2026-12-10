@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const serviceLinks = [
   "Business command center",
   "Autonomous front office",
@@ -15,11 +17,12 @@ export function Footer() {
         </div>
         <div>
           <h3>Navigate</h3>
-          <a href="#command">Command center</a>
-          <a href="#agents">Modules</a>
-          <a href="#flow">System flow</a>
-          <a href="#system">Process</a>
-          <a href="#contact">Contact</a>
+          <Link href="/#command">Command center</Link>
+          <Link href="/#agents">Modules</Link>
+          <Link href="/#flow">System flow</Link>
+          <Link href="/#system">Process</Link>
+          <Link href="/partners">Strategic partners</Link>
+          <Link href="/#contact">Contact</Link>
         </div>
         <div>
           <h3>Build</h3>
