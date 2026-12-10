@@ -19,9 +19,7 @@ export function PartnerApplicationForm() {
     const phone = readField(formData, "phone");
     const company = readField(formData, "company");
     const link = readField(formData, "link");
-    const work = readField(formData, "work");
-    const network = readField(formData, "network");
-    const note = readField(formData, "note");
+    const partnerFit = readField(formData, "partnerFit");
 
     const subject = `Strategic partner application — ${name}`;
     const body = [
@@ -33,14 +31,8 @@ export function PartnerApplicationForm() {
       `Company: ${company || "Not provided"}`,
       `Website or LinkedIn: ${link || "Not provided"}`,
       "",
-      "WHAT I DO",
-      work,
-      "",
-      "WHO I COULD INTRODUCE",
-      network,
-      "",
-      "ADDITIONAL CONTEXT",
-      note || "None provided",
+      "WHAT I DO AND WHO I COULD INTRODUCE",
+      partnerFit,
     ].join("\n");
 
     setStatus("Your email app is opening with the application filled in.");
@@ -81,24 +73,14 @@ export function PartnerApplicationForm() {
       </label>
 
       <label>
-        <span>What do you do?</span>
-        <textarea name="work" rows={4} maxLength={1500} required />
-      </label>
-
-      <label>
-        <span>Who could you introduce us to?</span>
+        <span>What do you do, and who could you introduce us to?</span>
         <textarea
-          name="network"
+          name="partnerFit"
           rows={4}
           maxLength={1500}
-          placeholder="Tell us about the owners, industries, or business communities you know."
+          placeholder="Tell us about your work, network, and the business owners you know."
           required
         />
-      </label>
-
-      <label>
-        <span>Anything else? <small>Optional</small></span>
-        <textarea name="note" rows={3} maxLength={1500} />
       </label>
 
       <div className="partner-form-action">
