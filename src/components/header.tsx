@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 const links = [
-  { href: "#command", label: "Command center" },
-  { href: "#agents", label: "Modules" },
-  { href: "#system", label: "Process" },
+  { href: "/#command", label: "Command center" },
+  { href: "/#agents", label: "Modules" },
+  { href: "/#system", label: "Process" },
+  { href: "/partners", label: "Strategic partners" },
 ];
 
 export function Header() {
@@ -55,7 +56,7 @@ export function Header() {
         </Link>
 
         <div className="space-nav-links">
-          {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
+          {links.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
         </div>
 
         <div className="space-nav-actions">
@@ -63,7 +64,7 @@ export function Header() {
             <span aria-hidden />
             Client login
           </Link>
-          <a className="space-nav-cta" href="#contact">Start systems audit</a>
+          <Link className="space-nav-cta" href="/#contact">Start systems audit</Link>
         </div>
 
         <button
@@ -79,10 +80,10 @@ export function Header() {
       {open && (
         <div className="space-mobile-menu">
           {links.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</a>
+            <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link>
           ))}
           <Link href="/login" onClick={() => setOpen(false)}>Client login</Link>
-          <a href="#contact" onClick={() => setOpen(false)}>Start systems audit</a>
+          <Link href="/#contact" onClick={() => setOpen(false)}>Start systems audit</Link>
         </div>
       )}
     </header>
